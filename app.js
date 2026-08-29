@@ -1,0 +1,154 @@
+(() => {
+  "use strict";
+
+  const EVENT_DATE = "2026-12-12T08:00:00+07:00";
+  const GUEST_DEFAULT = "Bapak/Ibu/Saudara/i";
+
+  const BANKS = [
+    { name: "Bank Mandiri", number: "1370 0099 8877 21", holder: "Rara Ayu Wulandari" },
+    { name: "Bank BCA", number: "8820 4471 6633", holder: "Bagas Prasetya Nugroho" },
+  ];
+
+  const GIFT_ADDRESS =
+    "Kediaman Keluarga Hardjo Sasmito, Jl. Parangtritis Km. 4 No. 88, Sewon, Bantul, DIY 55188";
+
+  function pad(n) {
+    return String(Math.max(0, n)).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    const target = new Date(EVENT_DATE).getTime();
+    const diff = Math.max(0, target - Date.now());
+    const s = Math.floor(diff / 1000);
+    document.getElementById("cd-d").textContent = pad(Math.floor(s / 86400));
+    document.getElementById("cd-h").textContent = pad(Math.floor(s / 3600) % 24);
+    document.getElementById("cd-m").textContent = pad(Math.floor(s / 60) % 60);
+    document.getElementById("cd-s").textContent = pad(s % 60);
+  }
+
+  function calUrl(title, start, end) {
+    const p = new URLSearchParams({
+      action: "TEMPLATE",
+      text: title,
+      dates: start + "/" + end,
+      details: "Undangan pernikahan Rara Ayu Wulandari & Bagas Prasetya Nugroho",
+      location: "Pendopo Djoyokusumo, Jl. Suryodiningratan No. 21, Yogyakarta",
+    });
+    return "https://calendar.google.com/calendar/render?" + p.toString();
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+  }
+
+  function copyText(text, msg) {
+    const done = () => showToast(msg);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+
+  function renderBanks() {
+    const container = document.getElementById("banks");
+    container.innerHTML = BANKS.map(
+      (bank, i) => `
+      <div class="reveal bank-card" data-bank-index="${i}">
+        <div class="bank-card-inset"></div>
+        <div class="bank-top">
+          <div>
+            <p class="bank-name">${bank.name}</p>
+            <p class="bank-number">${bank.number}</p>
+            <p class="bank-holder">a.n. ${bank.holder}</p>
+          </div>
+          <div class="bank-dot"></div>
+        </div>
+        <button type="button" class="btn-outline-gold-full" data-copy-bank="${i}">Salin Nomor Rekening</button>
+      </div>`
+    ).join("");
+
+    container.querySelectorAll("[data-copy-bank]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const bank = BANKS[Number(btn.dataset.copyBank)];
+        copyText(bank.number.replace(/\s/g, ""), "Nomor " + bank.name + " tersalin");
+      });
+    });
+  }
+
+  function setGuestName() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get("to") || params.get("tamu") || params.get("kepada");
+    const name = raw ? decodeURIComponent(raw).trim() : "";
+    document.getElementById("guestName").textContent = name || GUEST_DEFAULT;
+  }
+
+  function setupReveal() {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("ud-in");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+    const scan = () =>
+      document.querySelectorAll(".reveal:not(.ud-in)").forEach((n) => io.observe(n));
+    scan();
+    setInterval(scan, 1200);
+  }
+
+  function setupCover() {
+    document.getElementById("openInvite").addEventListener("click", () => {
+      const card = document.querySelector(".card");
+      document.getElementById("cover").classList.add("opened");
+      card.classList.remove("is-locked");
+      card.scrollTop = 0;
+    });
+  }
+
+  function setupCalendarLinks() {
+    const mainUrl = calUrl("Pernikahan Rara & Bagas", "20261212T010000Z", "20261212T070000Z");
+    document.getElementById("calLinkMain").href = mainUrl;
+    document.getElementById("calLinkSchedule").href = mainUrl;
+  }
+
+  function setupGiftAddressCopy() {
+    document.getElementById("copyAddress").addEventListener("click", () => {
+      copyText(GIFT_ADDRESS, "Alamat berhasil disalin");
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelector(".card").classList.add("is-locked");
+    setGuestName();
+    renderBanks();
+    setupCover();
+    setupCalendarLinks();
+    setupGiftAddressCopy();
+    setupReveal();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+})();

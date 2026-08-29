@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan &ndash; Rara &amp; Bagas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+<div class="card">
+
+  <!-- ============ COVER ============ -->
+  <div class="cover" id="cover">
+    <div class="cover-border cover-border-outer"></div>
+    <div class="cover-border cover-border-inner"></div>
+
+    <div class="cover-ornament">
+      <div class="tri"></div>
+      <div class="diamond"></div>
+      <div class="stem"></div>
+    </div>
+
+    <p class="eyebrow eyebrow-dark">Wedding Invitation</p>
+
+    <h1 class="cover-title">
+      Rara<br>
+      <span class="amp amp-cover">&amp;</span><br>
+      Bagas
+    </h1>
+
+    <div class="divider-row">
+      <div class="divider-line"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="cover-date">SABTU, 12 DESEMBER 2026</p>
+    <p class="cover-venue">Pendopo Djoyokusumo &middot; Yogyakarta</p>
+
+    <p class="cover-to-label">Kepada Bapak / Ibu / Saudara</p>
+    <p class="cover-guest" id="guestName">Bapak/Ibu/Saudara/i</p>
+
+    <button type="button" class="btn-open" id="openInvite">
+      Buka Undangan
+      <span class="arrow"></span>
+    </button>
+  </div>
+
+  <!-- ============ SAMBUTAN ============ -->
+  <section class="section section-paper snap-section" style="padding:66px 30px 54px;text-align:center">
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:7px">
+      <div class="hairline-fade-up"></div>
+      <div class="diamond-outline"></div>
+    </div>
+    <p class="reveal eyebrow">Bebasan Jawa</p>
+    <blockquote class="reveal quote">
+      &ldquo;Bebasan pinayungan katresnan, tresna tumemen ing salawase.&rdquo;
+    </blockquote>
+    <p class="reveal body-text" style="margin:20px auto 0;max-width:330px">
+      Ibarat dinaungi kasih sayang, cinta yang tulus akan tetap setia sepanjang usia.
+    </p>
+    <div class="reveal short-divider"></div>
+    <p class="reveal body-text" style="margin:0 auto;max-width:340px">
+      <span class="body-strong">Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh.</span><br>
+      Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pahargyan pernikahan putra-putri kami. Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara berkenan hadir memberikan doa restu.
+    </p>
+  </section>
+
+  <!-- ============ PROFIL MEMPELAI ============ -->
+  <section class="section section-alt snap-section" style="padding:56px 24px 60px">
+    <p class="reveal eyebrow" style="text-align:center">Kagem Panjenengan</p>
+    <h2 class="reveal heading" style="text-align:center">Mempelai</h2>
+
+    <div style="display:flex;flex-direction:column;gap:22px;margin-top:36px">
+
+      <div class="reveal profile-card">
+        <div class="profile-card-inset"></div>
+        <div class="photo-frame">
+          <div class="photo-placeholder"><span>FOTO<br>MEMPELAI PRIA</span></div>
+        </div>
+        <h3 class="profile-name">Bagas Prasetya Nugroho, S.T.</h3>
+        <p class="profile-role">Putra Kedua</p>
+        <p class="profile-parents">Bapak Drs. Suryo Nugroho<br>&amp; Ibu Endang Wahyuningsih</p>
+      </div>
+
+      <div class="reveal amp-row">
+        <div class="amp-line"></div>
+        <span class="amp">&amp;</span>
+        <div class="amp-line"></div>
+      </div>
+
+      <div class="reveal profile-card">
+        <div class="profile-card-inset"></div>
+        <div class="photo-frame">
+          <div class="photo-placeholder"><span>FOTO<br>MEMPELAI WANITA</span></div>
+        </div>
+        <h3 class="profile-name">Rara Ayu Wulandari, S.Psi.</h3>
+        <p class="profile-role">Putri Pertama</p>
+        <p class="profile-parents">Bapak Hardjo Sasmito, S.H.<br>&amp; Ibu Retno Palupi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="section section-dark snap-section" style="padding:52px 26px;text-align:center">
+    <p class="reveal eyebrow eyebrow-gold-dim">Menuju Hari Bahagia</p>
+    <div class="reveal countdown-grid">
+      <div class="countdown-box">
+        <p class="countdown-num" id="cd-d">00</p>
+        <p class="countdown-label">HARI</p>
+      </div>
+      <div class="countdown-box">
+        <p class="countdown-num" id="cd-h">00</p>
+        <p class="countdown-label">JAM</p>
+      </div>
+      <div class="countdown-box">
+        <p class="countdown-num" id="cd-m">00</p>
+        <p class="countdown-label">MENIT</p>
+      </div>
+      <div class="countdown-box">
+        <p class="countdown-num countdown-num-gold" id="cd-s">00</p>
+        <p class="countdown-label">DETIK</p>
+      </div>
+    </div>
+    <a href="#" target="_blank" rel="noreferrer" class="btn-cal" id="calLinkMain">
+      Simpan ke Google Calendar
+    </a>
+  </section>
+
+  <!-- ============ JADWAL ACARA ============ -->
+  <section class="section section-paper snap-section" style="padding:60px 24px 56px">
+    <p class="reveal eyebrow" style="text-align:center">Tata Acara</p>
+    <h2 class="reveal heading" style="text-align:center">Jadwal Acara</h2>
+
+    <div class="reveal schedule-card">
+      <p class="schedule-date">SABTU, 12 DESEMBER 2026</p>
+
+      <div class="timeline">
+        <div class="timeline-marker-col">
+          <div class="timeline-dot timeline-dot-fill"></div>
+          <div class="timeline-stem"></div>
+        </div>
+        <div style="padding-bottom:20px">
+          <h3 class="timeline-title">Akad Nikah</h3>
+          <p class="timeline-time">08.00 &ndash; 10.00 WIB</p>
+        </div>
+
+        <div class="timeline-marker-col">
+          <div class="timeline-dot timeline-dot-outline"></div>
+        </div>
+        <div>
+          <h3 class="timeline-title">Resepsi</h3>
+          <p class="timeline-time">11.00 &ndash; 14.00 WIB</p>
+        </div>
+      </div>
+
+      <div class="schedule-hr"></div>
+
+      <p class="venue-name">Pendopo Djoyokusumo</p>
+      <p class="venue-address">Jl. Suryodiningratan No. 21, Mantrijeron, Kota Yogyakarta, DIY 55141</p>
+
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <a href="https://www.google.com/maps/search/?api=1&query=Pendopo+Djoyokusumo+Yogyakarta" target="_blank" rel="noreferrer" class="btn-solid">Lihat Peta</a>
+        <a href="#" target="_blank" rel="noreferrer" class="btn-outline-dark" id="calLinkSchedule">Kalender</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AMPLOP DIGITAL ============ -->
+  <section class="section section-alt snap-section" style="padding:58px 24px 56px">
+    <p class="reveal eyebrow" style="text-align:center">Tanpa Mengurangi Rasa Hormat</p>
+    <h2 class="reveal heading" style="text-align:center">Amplop Digital</h2>
+    <p class="reveal body-text" style="margin:14px auto 0;max-width:320px;text-align:center">
+      Bagi keluarga dan sahabat yang berkenan memberikan tanda kasih, kami sediakan kanal berikut. Restu dan doa Anda tetap yang paling berharga.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:30px">
+
+      <div id="banks"></div>
+
+      <div class="reveal gift-card">
+        <p class="card-label">Kirim Hadiah</p>
+        <p class="gift-name">Kediaman Keluarga Hardjo Sasmito</p>
+        <p class="gift-address">Jl. Parangtritis Km. 4 No. 88, Sewon, Bantul, DIY 55188 &middot; 0812-3456-7890</p>
+        <button type="button" class="btn-outline-dark-full" id="copyAddress">Salin Alamat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PENUTUP ============ -->
+  <section class="section section-paper snap-section" style="padding:64px 30px 46px;text-align:center">
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div class="tri tri-small"></div>
+      <div class="diamond diamond-small"></div>
+    </div>
+    <p class="reveal closing-quote">
+      &ldquo;Mugi Gusti tansah paring berkah, katresnan kekalih tumusa ing salami-laminipun.&rdquo;
+    </p>
+    <p class="reveal body-text" style="margin:18px auto 0;max-width:330px">
+      Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran serta perhatiannya, kami sampaikan terima kasih yang sedalam-dalamnya.
+    </p>
+    <p class="reveal closing-salam">Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</p>
+    <div class="reveal short-divider"></div>
+    <p class="reveal eyebrow eyebrow-faint">Kami yang berbahagia</p>
+    <h2 class="reveal closing-names">Rara <span class="amp amp-closing">&amp;</span> Bagas</h2>
+    <p class="reveal closing-family">Beserta seluruh keluarga besar<br>Nugroho &amp; Sasmito</p>
+  </section>
+
+  <!-- toast -->
+  <div class="toast" id="toast">
+    <span class="toast-dot"></span>
+    <span id="toastMsg"></span>
+  </div>
+
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

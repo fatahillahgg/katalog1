@@ -16,6 +16,34 @@
     return String(Math.max(0, n)).padStart(2, "0");
   }
 
+  const MONTHS_ID = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+  ];
+
+  function renderCalendar() {
+    const target = new Date(EVENT_DATE);
+    const y = target.getFullYear();
+    const mo = target.getMonth();
+    const day = target.getDate();
+    const first = (new Date(y, mo, 1).getDay() + 6) % 7;
+    const total = new Date(y, mo + 1, 0).getDate();
+
+    document.getElementById("calMonthLabel").textContent = MONTHS_ID[mo] + " " + y;
+
+    const cells = ["S", "S", "R", "K", "J", "S", "M"].map(
+      (d) => `<div class="cal-cell-wrap"><span class="cal-cell cal-cell-head">${d}</span></div>`
+    );
+    for (let i = 0; i < first; i++) {
+      cells.push(`<div class="cal-cell-wrap"><span class="cal-cell cal-cell-blank"></span></div>`);
+    }
+    for (let d = 1; d <= total; d++) {
+      const active = d === day ? " cal-cell-active" : "";
+      cells.push(`<div class="cal-cell-wrap"><span class="cal-cell${active}">${d}</span></div>`);
+    }
+    document.getElementById("calGrid").innerHTML = cells.join("");
+  }
+
   function updateCountdown() {
     const target = new Date(EVENT_DATE).getTime();
     const diff = Math.max(0, target - Date.now());
@@ -81,7 +109,7 @@
             <p class="bank-number">${bank.number}</p>
             <p class="bank-holder">a.n. ${bank.holder}</p>
           </div>
-          <div class="bank-dot"></div>
+          <img src="assets/wayang.svg" alt="" style="width:26px;height:auto;display:block;opacity:.9">
         </div>
         <button type="button" class="btn-outline-gold-full" data-copy-bank="${i}">Salin Nomor Rekening</button>
       </div>`
@@ -144,6 +172,7 @@
     document.querySelector(".card").classList.add("is-locked");
     setGuestName();
     renderBanks();
+    renderCalendar();
     setupCover();
     setupCalendarLinks();
     setupGiftAddressCopy();

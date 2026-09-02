@@ -22,6 +22,23 @@ a:hover{color:#C5A059}
 .card::-webkit-scrollbar{display:none}
 .card.is-locked{overflow:hidden}
 
+/* ============ MUSIC TOGGLE ============ */
+.music-toggle-wrap{
+  position:sticky;top:18px;height:0;z-index:70;
+  display:flex;justify-content:flex-end;
+  padding:0 16px;pointer-events:none;
+}
+.music-toggle{
+  pointer-events:auto;width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(43,35,29,.6);backdrop-filter:blur(4px);
+  border:1px solid rgba(197,160,89,.4);color:#C5A059;cursor:pointer;
+  box-shadow:0 4px 14px rgba(43,35,29,.25);
+}
+.music-icon{width:19px;height:19px;display:none}
+.music-toggle.is-muted .icon-off{display:block}
+.music-toggle:not(.is-muted) .icon-on{display:block}
+
 /* ============ FULL-SCREEN SNAP PAGES ============ */
 .snap-section{
   min-height:100vh;

@@ -168,6 +168,30 @@
       document.getElementById("cover").classList.add("opened");
       card.classList.remove("is-locked");
       card.scrollTop = 0;
+      playMusic();
+    });
+  }
+
+  function playMusic() {
+    const audio = document.getElementById("bgMusic");
+    const toggle = document.getElementById("musicToggle");
+    if (!toggle.classList.contains("is-muted")) {
+      audio.play().catch(() => {});
+    }
+  }
+
+  function setupMusicToggle() {
+    const audio = document.getElementById("bgMusic");
+    const toggle = document.getElementById("musicToggle");
+    toggle.addEventListener("click", () => {
+      const muted = toggle.classList.toggle("is-muted");
+      toggle.setAttribute("aria-pressed", muted ? "true" : "false");
+      toggle.setAttribute("aria-label", muted ? "Nyalakan musik" : "Matikan musik");
+      if (muted) {
+        audio.pause();
+      } else {
+        audio.play().catch(() => {});
+      }
     });
   }
 
@@ -312,6 +336,7 @@
     renderBanks();
     renderCalendar();
     setupCover();
+    setupMusicToggle();
     setupCalendarLinks();
     setupGiftAddressCopy();
     setupRsvp();

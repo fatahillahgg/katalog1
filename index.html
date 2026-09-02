@@ -14,6 +14,21 @@
 <div class="page">
 <div class="card">
 
+  <audio id="bgMusic" src="assets/lagu.mp3" loop preload="auto"></audio>
+  <div class="music-toggle-wrap">
+    <button type="button" class="music-toggle" id="musicToggle" aria-label="Matikan musik" aria-pressed="false">
+      <svg class="music-icon icon-on" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+        <path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <svg class="music-icon icon-off" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+        <path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
   <!-- ============ COVER ============ -->
   <div class="cover" id="cover">
     <div class="cover-border cover-border-outer"></div>

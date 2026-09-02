@@ -113,13 +113,13 @@ a:hover{color:#C5A059}
 .cal-cell-blank{color:transparent}
 .cal-cell-active{border:1px solid #C5A059;background:#C5A059;color:#2B231D;font:500 13px/1 Karla,sans-serif;border-radius:999px}
 
-.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px auto 0;max-width:320px}
 .countdown-box{border:1px solid rgba(197,160,89,.34);padding:14px 4px}
 .countdown-num{margin:0;font:300 30px/1 'Cormorant Garamond',serif;color:#FAF7F2}
 .countdown-num-gold{color:#C5A059}
 .countdown-label{margin:7px 0 0;font:400 8.5px/1 Karla,sans-serif;letter-spacing:.2em;color:rgba(250,247,242,.5)}
 
-.btn-cal{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:12px 22px;border:1px solid rgba(197,160,89,.6);border-radius:999px;color:#C5A059;font:500 10px/1 Karla,sans-serif;letter-spacing:.24em;text-transform:uppercase;transition:background .3s ease,color .3s ease}
+.btn-cal{align-self:center;display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:12px 22px;border:1px solid rgba(197,160,89,.6);border-radius:999px;color:#C5A059;font:500 10px/1 Karla,sans-serif;letter-spacing:.24em;text-transform:uppercase;transition:background .3s ease,color .3s ease}
 .btn-cal:hover{background:#C5A059;color:#2B231D}
 
 .schedule-card{background:#F2ECE1;border:1px solid rgba(197,160,89,.42);padding:26px 22px 22px;margin-top:30px}

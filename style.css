@@ -140,6 +140,48 @@ a:hover{color:#C5A059}
 .btn-outline-dark{flex:1;padding:12px 8px;border:1px solid rgba(43,35,29,.35);color:#2B231D;font:500 10px/1 Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:center;transition:background .3s ease,color .3s ease}
 .btn-outline-dark:hover{background:#2B231D;color:#FAF7F2}
 
+.heading-pale{color:#FAF7F2}
+
+.rsvp-desc{position:relative;z-index:1;margin:14px auto 0;max-width:320px;text-align:center;font:300 13px/1.9 Karla,sans-serif;color:rgba(250,247,242,.6);text-wrap:pretty}
+
+.rsvp-sent-card{position:relative;z-index:1;margin-top:30px;border:1px solid rgba(197,160,89,.45);padding:34px 24px;text-align:center}
+.rsvp-sent-thanks{margin:18px 0 0;font:400 21px/1.4 'Cormorant Garamond',serif;color:#C5A059}
+.rsvp-sent-summary{margin:10px 0 0;font:300 12.5px/1.8 Karla,sans-serif;color:rgba(250,247,242,.6)}
+
+.btn-outline-pale{margin-top:20px;padding:11px 20px;border:1px solid rgba(250,247,242,.3);background:transparent;color:rgba(250,247,242,.7);font:500 9.5px/1 Karla,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:border-color .3s ease,color .3s ease}
+.btn-outline-pale:hover{border-color:#C5A059;color:#C5A059}
+
+.rsvp-form{position:relative;z-index:1;margin-top:30px;display:flex;flex-direction:column;gap:18px}
+.rsvp-form[hidden]{display:none}
+.rsvp-field{display:block}
+.rsvp-field[hidden]{display:none}
+.rsvp-label{display:block;font:500 9.5px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(197,160,89,.85)}
+.rsvp-input,.rsvp-textarea{width:100%;box-sizing:border-box;margin-top:9px;padding:12px 2px;border:0;border-bottom:1px solid rgba(197,160,89,.4);background:transparent;color:#FAF7F2;font:300 15px/1.4 Karla,sans-serif;outline:none;transition:border-color .3s ease}
+.rsvp-input::placeholder,.rsvp-textarea::placeholder{color:rgba(250,247,242,.35)}
+.rsvp-input:focus,.rsvp-textarea:focus{border-color:#C5A059}
+.rsvp-textarea{font:300 14px/1.7 Karla,sans-serif;resize:none;font-family:Karla,sans-serif}
+
+.rsvp-attend-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.rsvp-attend-btn{padding:14px 8px;border:1px solid rgba(197,160,89,.4);background:transparent;color:rgba(250,247,242,.7);font:500 10px/1 Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .3s ease}
+.rsvp-attend-btn.is-active{border-color:#C5A059;background:#C5A059;color:#2B231D}
+
+.rsvp-guest-row{display:flex;align-items:center;gap:18px;margin-top:11px}
+.rsvp-guest-btn{width:42px;height:42px;border:1px solid rgba(197,160,89,.45);background:transparent;color:#C5A059;font:300 20px/1 Karla,sans-serif;cursor:pointer;transition:background .3s ease,color .3s ease}
+.rsvp-guest-btn:hover{background:#C5A059;color:#2B231D}
+.rsvp-guest-count{min-width:34px;text-align:center;font:300 30px/1 'Cormorant Garamond',serif;color:#FAF7F2}
+.rsvp-guest-unit{font:300 12px/1.6 Karla,sans-serif;color:rgba(250,247,242,.45)}
+
+.btn-gold-solid-full{width:100%;margin-top:4px;padding:15px 10px;border:1px solid #C5A059;background:#C5A059;color:#2B231D;font:500 10.5px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;transition:opacity .3s ease}
+.btn-gold-solid-full:hover{opacity:.85}
+
+.rsvp-wishes{position:relative;z-index:1;margin-top:34px;border-top:1px solid rgba(197,160,89,.25);padding-top:24px;display:flex;flex-direction:column;gap:16px}
+.rsvp-wishes[hidden]{display:none}
+.rsvp-wishes-title{margin:0;font:400 9.5px/1 Karla,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(250,247,242,.4)}
+.wish-item{border-left:1px solid rgba(197,160,89,.5);padding:2px 0 2px 14px}
+.wish-name{margin:0;font:500 12.5px/1.5 Karla,sans-serif;color:#C5A059}
+.wish-msg{margin:5px 0 0;font:300 13px/1.75 Karla,sans-serif;color:rgba(250,247,242,.65);text-wrap:pretty}
+.wish-status{margin:6px 0 0;font:400 9.5px/1 Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,247,242,.32)}
+
 .bank-card{position:relative;background:#2B231D;padding:24px 22px 22px;overflow:hidden}
 .bank-card-inset{position:absolute;top:10px;left:10px;right:10px;bottom:10px;border:1px solid rgba(197,160,89,.28);pointer-events:none}
 .bank-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
